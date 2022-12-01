@@ -120,3 +120,14 @@ Resources:
                   - !Sub ${SecurityGroupId}
 
 ```
+
+```
+ aws cloudformation deploy \                                               
+  --stack-name "s3s-automation" \
+  --capabilities CAPABILITY_NAMED_IAM \
+  --template-file ./automation_cfn_template.yaml \
+  --parameter-overrides \
+    ConfigSecretArn="arn:aws:ssm:ap-northeast-1:000011112222:parameter/s3s/config/main" \
+    PublicSubnetId="subnet-abcd1234" \
+    SecurityGroupId="sg-abcd1234"
+```
